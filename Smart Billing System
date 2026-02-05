@@ -1,0 +1,45 @@
+import java.util.Scanner;
+
+public class SmartBillingSystem{
+    public static void main(String[] args){
+
+        //Scanner class for input
+        Scanner sc = new Scanner(System.in);
+
+        //input
+        System.out.println("Enter item price");
+        double price = sc.nextDouble();
+
+        System.out.println("Enter quantity");
+        int quantity = sc.nextInt();
+
+        // discount
+        double total = price*quantity;
+
+        // discount
+        double discount=0;
+
+        if (total>=5000){
+            discount=0.1*total;
+        }
+        else if(total>=2000){
+            discount=0.05*total;
+        }
+        else{
+            discount=0;
+        }
+        double discountedamt = total-discount;
+
+        // gst
+        double gst = discountedamt*0.18;
+
+        // final amount
+        double finalamt= discountedamt+gst;
+
+        // display
+        System.out.print("Final Payable Amount : "+ finalamt);
+        sc.close();
+
+    }
+
+}
